@@ -22,8 +22,15 @@
     <meta name="twitter:description" content="Ruixue 個人網站，分享 AI、程式設計、Discord 機器人、數位創作與生活紀錄。">
     <meta name="twitter:image" content="https://ruixue.cc.cd/%E7%84%A1%E6%A8%99%E9%A1%8C276_20250929171625.png">
     <link rel="canonical" href="https://ruixue.cc.cd/">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
     <style>
+        @font-face {
+            font-family: 'Xiaolai';
+            src: url('https://ruixue.cc.cd/fonts/Xiaolai-Regular.ttf') format('truetype');
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
         :root {
             --pure-black: #000000;
             --pure-white: #ffffff;
@@ -33,8 +40,7 @@
             --hero-gradient: linear-gradient(135deg, #FFD6E7 0%, #FF85B3 100%);
             
             /* Typography Micro-adjustments */
-            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
+            --font-main: 'Xiaolai', sans-serif;
         }
 
         * {
@@ -52,6 +58,10 @@
             line-height: 1.45;
             overflow-x: hidden;
             scroll-behavior: smooth;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
         }
 
         /* Dashed Focus Outline - Figma Style */
@@ -143,6 +153,7 @@
             );
             padding: 120px 48px;
             color: var(--pure-white);
+            border-radius: 0 0 40px 40px;
         }
 
         .hero h1 {
@@ -160,6 +171,48 @@
             letter-spacing: -0.26px;
             margin-bottom: 40px;
             opacity: 0.9;
+        }
+
+        .page-hero {
+            height: 180px;
+            margin: 40px auto 0;
+            width: calc(100% - 96px);
+            max-width: 1200px;
+            padding: 0 48px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 24px;
+            text-align: left;
+            overflow: hidden;
+            background: radial-gradient(
+                125% 125% at -2% 101%,
+                rgba(245, 87, 2, 1) 3%,
+                rgba(245, 120, 2, 1) 6%,
+                rgba(245, 140, 2, 1) 8%,
+                rgba(245, 170, 100, 1) 14%,
+                rgba(238, 174, 202, 1) 35%,
+                rgba(202, 179, 214, 1) 65%,
+                rgba(148, 201, 233, 1) 100%
+            );
+            color: var(--pure-white);
+            border-radius: 40px;
+        }
+
+        .page-hero h1 {
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: 0.02em;
+            transform: translateY(12px) scaleY(1.12);
+        }
+
+        .page-hero img {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            flex: 0 0 auto;
+            align-self: flex-end;
         }
 
         .hero-actions {
@@ -184,54 +237,12 @@
         }
 
         #heroLetsGo {
-            position: relative;
-            z-index: 1;
-            isolation: isolate;
-            overflow: visible;
-            background: var(--pure-white);
-            transition: color 0.3s ease;
+            transition: color 0.3s ease, background-color 0.3s ease;
         }
 
         #heroLetsGo:hover {
             color: var(--pure-white);
-            background: linear-gradient(
-                90deg,
-                #03a9f4,
-                #ffeb3b,
-                #f441af,
-                #03a9f4
-            );
-            background-size: 400%;
-            animation: heroLetsGoGradient 6s linear infinite;
-        }
-
-        #heroLetsGo::before {
-            content: "";
-            position: absolute;
-            inset: -5px;
-            z-index: -1;
-            border-radius: 40px;
-            background: linear-gradient(
-                90deg,
-                #03a9f4,
-                #ffeb3b,
-                #f441af,
-                #03a9f4
-            );
-            background-size: 400%;
-            filter: blur(20px);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        #heroLetsGo:hover::before {
-            opacity: 1;
-            animation: heroLetsGoGradient 6s linear infinite;
-        }
-
-        @keyframes heroLetsGoGradient {
-            0% { background-position: 0%; }
-            100% { background-position: 400%; }
+            background-color: var(--primary-pink);
         }
 
         .social-icon {
@@ -310,7 +321,7 @@
         }
 
         .section-label {
-            font-family: var(--font-mono);
+            font-family: var(--font-main);
             font-size: 14px;
             text-transform: uppercase;
             letter-spacing: 0.54px;
@@ -385,10 +396,15 @@
         }
 
         .footer-mono {
-            font-family: var(--font-mono);
+            font-family: var(--font-main);
             font-size: 12px;
             letter-spacing: 0.6px;
             opacity: 0.6;
+        }
+
+        .footer-mono a {
+            color: inherit;
+            text-underline-offset: 3px;
         }
 
         .circle-btns {
@@ -650,6 +666,22 @@
             .tab { padding: 6px 10px; font-size: 12px; }
             .container { padding: 40px 24px; }
             .hero { padding: 80px 24px; }
+            .page-hero {
+                width: calc(100% - 48px);
+                height: 140px;
+                margin-top: 24px;
+                padding: 0 24px;
+                border-radius: 32px;
+                gap: 16px;
+            }
+            .page-hero h1 {
+                font-size: 44px;
+                letter-spacing: 0.02em;
+            }
+            .page-hero img {
+                width: 120px;
+                height: 120px;
+            }
             .floating-socials {
                 display: none;
             }
@@ -676,7 +708,7 @@
 
         #loadingScreen .loading-text {
             margin-top: 80px;
-            font-family: var(--font-mono);
+            font-family: var(--font-main);
             font-size: 13px;
             letter-spacing: 1px;
             color: var(--primary-pink);
@@ -1037,10 +1069,11 @@
     </div>
 
     <div id="page-equipment" class="page">
+        <section class="page-hero">
+            <img src="https://ruixue.cc.cd/image/device-rt.png" alt="">
+            <h1>設備</h1>
+        </section>
         <main class="container">
-            <span class="section-label">Environment & Tools</span>
-            <h2 style="font-size: 40px; margin-bottom: 40px;">設備</h2>
-            <br>
             <h2 style="font-size: 30px; margin-bottom: 30px;">裝置-Device</h2>
             <br>
             <div class="grid">
@@ -1125,8 +1158,11 @@
     </div>
 
     <div id="page-links" class="page">
+        <section class="page-hero">
+            <img src="https://ruixue.cc.cd/image/url-rt.png" alt="">
+            <h1>連結</h1>
+        </section>
         <main class="container">
-            <span class="section-label">Social</span>
             <h2 style="font-size: 40px; margin-bottom: 24px;">社交帳號</h2>
             <div class="grid"></div>
             <div class="grid" style="margin-bottom: 60px;">
@@ -1158,10 +1194,6 @@
                     <h3>希爾</h3>
                     <p>xier0405.github.io</p>
                 </a>
-                <a href="https://lit.link/zh-tw/a891c4d0-b7c1-43fb-b926-05d2a5c3e43f" target="_blank" class="card">
-                    <h3>つき</h3>
-                    <p>lit.link</p>
-                </a>
             </div>
             <br>
             <br>
@@ -1191,9 +1223,11 @@
     </div>
 
     <div id="page-blog-list" class="page">
+        <section class="page-hero">
+            <img src="https://ruixue.cc.cd/image/word-rt.png" alt="">
+            <h1>文章</h1>
+        </section>
         <main class="container">
-            <span class="section-label">Articles</span>
-            <h2 style="font-size: 40px; margin-bottom: 40px;">文章列表</h2>
             <div class="grid">
                 <a href="blog/為什麼我會接觸Linux.html" class="card">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuSkAiOsLnlL70tk938cJzuvV37R14Rk394PHDeCRd_qcV36uC47L3WsIn&s=10" alt="Sample Article">
@@ -1229,7 +1263,8 @@
         </div>
 
         <div style="margin-top: 60px;" class="footer-mono">
-            ©2026 Ruixue<br>https://ruixue.cc.cd
+            ©2026 Ruixue<br>https://ruixue.cc.cd<br>
+            字體：小賴字體（<a href="https://github.com/lxgw/kose-font" target="_blank" rel="noopener noreferrer">LXGW/kose-font</a>）
         </div>
     </footer>
 
